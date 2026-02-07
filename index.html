@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500&display=swap');
+
+        body {
+            background-color: #ffe6ee;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+            max-width: 90%;
+            width: 400px;
+            border: 4px solid #ff9ebb;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff69b4;
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2em; /* Un poco más pequeño para que quepa todo */
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        p {
+            color: #888;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .melody-img {
+            width: 180px;
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+
+        /* --- PANTALLA DE INICIO --- */
+        #startScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffe6ee;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: opacity 1s ease;
+        }
+
+        .start-btn {
+            background: white;
+            border: 4px solid #ff69b4;
+            border-radius: 50%;
+            width: 250px;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+
+        .start-btn img {
+            width: 100px;
+            margin-bottom: 10px;
+        }
+
+        .start-btn span {
+            font-family: 'Fredoka One', cursive;
+            color: #ff69b4;
+            font-size: 1.1em;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- BOTONES SI/NO --- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka One', cursive;
+            outline: none;
+        }
+
+        #yesBtn {
+            background-color: #ff69b4;
+            color: white;
+            box-shadow: 0 5px 0 #d45093;
+            transition: transform 0.2s;
+            z-index: 20;
+        }
+
+        #yesBtn:active {
+            transform: translateY(5px);
+            box-shadow: none;
+        }
+
+        #noBtn {
+            background-color: #f0f0f0;
+            color: #555;
+            transition: 0.1s;
+            z-index: 20;
+        }
+
+        /* --- CARTA OCULTA (Estilo Nuevo) --- */
+        .secret-letter-container {
+            margin-top: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .secret-letter {
+            font-size: 4rem; /* Tamaño del icono */
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.3s;
+            filter: drop-shadow(0 5px 5px rgba(255,105,180,0.3));
+        }
+
+        .secret-letter:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .hint-text {
+            font-size: 0.9em;
+            color: #ff69b4;
+            margin-top: 5px;
+            font-weight: bold;
+            opacity: 0.8;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- CORAZONES FLOTANTES --- */
+        .heart-burst {
+            position: fixed;
+            font-size: 2rem;
+            color: #ff69b4;
+            animation: floatUp 1.5s ease-out forwards;
+            z-index: 90;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="magicSound">
+        <source src="magic.mp3" type="audio/mp3">
+    </audio>
+    <audio id="bgMusic" loop>
+        <source src="./music/Ya Borracho.mp3" type="audio/mp3">
+    </audio>
+
+    <div id="startScreen">
+        <div class="start-btn" id="startBtn">
+            <img src="./images/inicio.gif" alt="Start"> 
+            <span>¡Toca aquí si te gustan las sorpresas!</span>
+        </div>
+    </div>
+
+    <div class="container hidden" id="questionScreen">
+        <img src="./images/melody-cute.gif" alt="My Melody Cute" class="melody-img">
+        
+        <h1>¡Hola! Mi Amor 🫧</h1>
+        <p>Tengo una pregunta muy importante...</p>
+        <p><strong>¿Quieres ser mi San Valentín?</strong></p>
+
+        <div class="btn-group">
+            <button id="yesBtn">¡Sí, obvio! 💖</button>
+            <button id="noBtn">No 😢</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="successScreen">
+        <img src="./images/feliz.gif" alt="My Melody Happy" class="melody-img">
+        
+        <h1>¡Sabía que dirías que sí! 💖</h1>
+        <p>Pero espera... hay una sorpresa secreta aquí abajo 👇</p>
+        
+        <div class="secret-letter-container">
+            <a href="carta.pdf" download="Carta_Para_Ti.pdf" class="secret-letter">
+                💌
+            </a>
+            <div class="hint-text">¡Tócame!</div>
+        </div>
+    </div>
+
+    <script>
+        // Referencias al DOM
+        const startBtn = document.getElementById('startBtn');
+        const startScreen = document.getElementById('startScreen');
+        const questionScreen = document.getElementById('questionScreen');
+        const successScreen = document.getElementById('successScreen');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        
+        const magicSound = document.getElementById('magicSound');
+        const bgMusic = document.getElementById('bgMusic');
+
+        // --- FUNCIÓN: CREAR CORAZONES ---
+        function createHearts() {
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = Math.random() > 0.5 ? '💖' : '🌸';
+                heart.classList.add('heart-burst');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = (Math.random() * 50 + 50) + 'vh';
+                heart.style.animationDuration = (Math.random() * 1 + 1) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2000);
+            }
+        }
+
+        // --- LÓGICA DE INICIO ---
+        startBtn.addEventListener('click', () => {
+            magicSound.play().catch(e => console.log(e));
+            bgMusic.volume = 0.5;
+            bgMusic.play().catch(e => console.log(e));
+
+            createHearts();
+
+            startScreen.style.opacity = '0';
+            setTimeout(() => {
+                startScreen.classList.add('hidden');
+                questionScreen.classList.remove('hidden');
+            }, 500);
+        });
+
+        // --- LÓGICA DEL BOTÓN 'NO' (ESCAPISTA) ---
+        const moveBtn = () => {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            const newX = Math.random() * (width - btnWidth);
+            const newY = Math.random() * (height - btnHeight);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        };
+
+        noBtn.addEventListener('mouseover', moveBtn);
+        noBtn.addEventListener('touchstart', moveBtn);
+
+        // --- LÓGICA DEL BOTÓN 'SÍ' ---
+        yesBtn.addEventListener('click', () => {
+            questionScreen.classList.add('hidden');
+            successScreen.classList.remove('hidden');
+            
+            bgMusic.volume = 1.0;
+            createHearts();
+            document.body.style.backgroundColor = "#ffcce0";
+        });
+    </script>
+
+</body>
+</html>
